@@ -11,13 +11,15 @@ namespace ToDoApp
 
         async void OnSignUpClicked(object sender, EventArgs e)
         {
-            string username = UsernameEntry.Text?.Trim() ?? "";
-            string email    = EmailEntry.Text?.Trim() ?? "";
-            string password = PasswordEntry.Text ?? "";
-            string confirm  = ConfirmPasswordEntry.Text ?? "";
+            string firstName = FirstNameEntry.Text?.Trim() ?? "";
+            string lastName  = LastNameEntry.Text?.Trim()  ?? "";
+            string email     = EmailEntry.Text?.Trim()     ?? "";
+            string password  = PasswordEntry.Text          ?? "";
+            string confirm   = ConfirmPasswordEntry.Text   ?? "";
 
-            if (string.IsNullOrWhiteSpace(username) ||
-                string.IsNullOrWhiteSpace(email) ||
+            if (string.IsNullOrWhiteSpace(firstName) ||
+                string.IsNullOrWhiteSpace(lastName)  ||
+                string.IsNullOrWhiteSpace(email)     ||
                 string.IsNullOrWhiteSpace(password))
             {
                 await DisplayAlert("Error", "Please fill in all fields.", "OK");
@@ -30,10 +32,13 @@ namespace ToDoApp
                 return;
             }
 
-            bool registered = DataService.Instance.RegisterUser(username, email, password);
-            if (!registered)
+            // Call the sign-up API
+            (bool success, string message) =
+                await ApiService.Instance.SignUpAsync(firstName, lastName, email, password, confirm);
+
+            if (!success)
             {
-                await DisplayAlert("Error", "An account with that email already exists.", "OK");
+                await DisplayAlert("Error", message, "OK");
                 return;
             }
 

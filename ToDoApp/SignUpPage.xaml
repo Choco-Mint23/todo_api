@@ -37,7 +37,7 @@
                     Margin="16"/>
             </Border>
 
-            <!-- Username Entry -->
+            <!-- First Name Entry -->
             <Border
                 Margin="0,0,0,12"
                 BackgroundColor="White"
@@ -47,8 +47,25 @@
                     <RoundRectangle CornerRadius="8"/>
                 </Border.StrokeShape>
                 <Entry
-                    x:Name="UsernameEntry"
-                    Placeholder="User name"
+                    x:Name="FirstNameEntry"
+                    Placeholder="First name"
+                    TextColor="Black"
+                    Margin="12,0"
+                    BackgroundColor="Transparent"/>
+            </Border>
+
+            <!-- Last Name Entry -->
+            <Border
+                Margin="0,0,0,12"
+                BackgroundColor="White"
+                StrokeThickness="1"
+                Stroke="#CCCCCC">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Entry
+                    x:Name="LastNameEntry"
+                    Placeholder="Last name"
                     TextColor="Black"
                     Margin="12,0"
                     BackgroundColor="Transparent"/>

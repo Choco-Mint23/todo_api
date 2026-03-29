@@ -548,3 +548,4 @@ D:\ToDoAppProject\ToDoApp\obj\Debug\net10.0-windows10.0.19041.0\win-x64\qualifie
 D:\ToDoAppProject\ToDoApp\obj\Debug\net10.0-windows10.0.19041.0\win-x64\MultipleQualifiersPerDimensionFound.txt
 D:\ToDoAppProject\ToDoApp\bin\Debug\net10.0-windows10.0.19041.0\win-x64\logo.scale-100.jpg
 D:\ToDoAppProject\ToDoApp\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\r\logo.scale-100.jpg
+D:\ToDoAppProject\ToDoApp\obj\Debug\net10.0-windows10.0.19041.0\win-x64\ToDoApp.sourcelink.json

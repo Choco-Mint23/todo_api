@@ -11,8 +11,8 @@ namespace ToDoApp
 
         async void OnSignInClicked(object sender, EventArgs e)
         {
-            string email = EmailEntry.Text?.Trim() ?? "";
-            string password = PasswordEntry.Text ?? "";
+            string email    = EmailEntry.Text?.Trim() ?? "";
+            string password = PasswordEntry.Text      ?? "";
 
             if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             {
@@ -20,10 +20,13 @@ namespace ToDoApp
                 return;
             }
 
-            var user = DataService.Instance.Login(email, password);
+            // Call the sign-in API
+            (UserClass user, string message) =
+                await ApiService.Instance.SignInAsync(email, password);
+
             if (user == null)
             {
-                await DisplayAlert("Error", "Invalid email or password.", "OK");
+                await DisplayAlert("Error", message, "OK");
                 return;
             }
 

@@ -15,7 +15,7 @@ namespace ToDoApp.Pages
             var user = DataService.Instance.CurrentUser;
             if (user != null)
             {
-                UsernameLabel.Text = user.username;
+                UsernameLabel.Text = user.full_name;
                 EmailLabel.Text    = user.email;
             }
         }
